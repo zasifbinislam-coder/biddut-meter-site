@@ -218,10 +218,17 @@
                  class="mt-1.5 w-full bg-ink-950 border border-white/10 rounded-lg px-3 py-2.5 text-lg font-mono focus:outline-none focus:border-accent" />
         </label>
         <label class="block">
+          <span class="text-xs uppercase tracking-wider text-white/55">Connection type</span>
+          <select id="calc-type" class="mt-1.5 w-full bg-ink-950 border border-white/10 rounded-lg px-3 py-2.5 text-lg focus:outline-none focus:border-accent">
+            <option value="8">Residential (বাসা)</option>
+            <option value="16.13">Commercial / office</option>
+          </select>
+        </label>
+        <label class="block">
           <span class="text-xs uppercase tracking-wider text-white/55">Tk per kWh</span>
           <input id="calc-rate" type="number" value="8" min="3" max="20" step="0.05"
                  class="mt-1.5 w-full bg-ink-950 border border-white/10 rounded-lg px-3 py-2.5 text-lg font-mono focus:outline-none focus:border-accent" />
-          <p class="text-[11px] text-white/40 mt-1">June 2026 average, 200-300 units ≈ 8 Tk with VAT · check your bill</p>
+          <p class="text-[11px] text-white/40 mt-1">June 2026, with VAT: home ≈ 8 (200-300 units), commercial 16.13 · check your bill</p>
         </label>
         <label class="block">
           <span class="text-xs uppercase tracking-wider text-white/55">PSU efficiency</span>
@@ -413,6 +420,11 @@
     document.getElementById('calc-day').textContent   = '৳ ' + tkDay.toFixed(2);
     document.getElementById('calc-month').textContent = '৳ ' + Math.round(tkMonth).toLocaleString('en-IN');
   }
+  // Picking a connection type fills in its rate; the rate box stays editable.
+  document.getElementById('calc-type').addEventListener('input', e => {
+    document.getElementById('calc-rate').value = e.target.value;
+    calc();
+  });
   document.querySelectorAll('#calc-watts, #calc-hours, #calc-rate, #calc-eff').forEach(el => {
     el.addEventListener('input', calc);
     el.addEventListener('change', calc);
