@@ -22,6 +22,6 @@ vercel --prod
 npx serve -p 3000
 ```
 
-No environment variables needed. The download CTA links to `v1.4.1` —
+No environment variables needed. The download CTA links to `v1.4.2` —
 bump the URL in `index.html` when cutting a new release of the main
 biddut-meter repo.
